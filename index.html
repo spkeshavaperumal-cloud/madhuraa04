@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff6f3">
+<title>Madhuraa — The Unlocked Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7f4;--panel:#ffffff;--panel2:#fff0eb;--ink:#362228;
+  --muted:#7d5d66;--gold:#c88a55;--rose:#df6c87;--line:#e8cfd4;
+  --green:#3d8b68;--red:#d65a62;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at top left,#ffe8ec 0%,#fff7f4 48%,#fdf0e6 100%);color:var(--ink);font-family:"Space Grotesk",sans-serif;min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.glow{position:fixed;z-index:-1;pointer-events:none;width:42vw;height:42vw;border-radius:50%;filter:blur(100px);opacity:.45}
+.glow.a{background:#ffd1dc;top:-18vw;left:-14vw}.glow.b{background:#ffe2c6;bottom:-18vw;right:-14vw}
+
+/* Headphone Warning Overlay */
+.warning-screen{position:fixed;inset:0;background:linear-gradient(145deg,#fff5f7,#fde8ec,#fdf2e9);z-index:40;display:flex;align-items:center;justify-content:center;padding:22px;transition:opacity .4s ease}
+.warning-screen.hide{display:none}
+.warning-card{width:min(450px,100%);text-align:center;background:#ffffffeb;border:1px solid #f2cfd6;border-radius:26px;padding:clamp(28px,6vw,44px);box-shadow:0 24px 60px rgba(184,73,101,.14)}
+.hp-icon{width:74px;height:74px;border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,#ffe2e8,#fff0e3);border:1px solid #f0c2cc;display:grid;place-items:center;font-size:32px}
+
+header{height:72px;padding:0 clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:rgba(255,247,244,.85);backdrop-filter:blur(12px);border-bottom:1px solid #f0dce0}
+.brand{font-size:11px;letter-spacing:4px;color:var(--rose);font-weight:600}
+.header-right{display:flex;align-items:center;gap:10px}
+.pill{border:1px solid var(--line);background:#ffffffcc;color:var(--ink);border-radius:30px;padding:9px 13px;font-size:11px;cursor:pointer}
+.pill:hover{border-color:var(--rose);background:#fff}
+
+main{width:min(1080px,100%);margin:auto;padding:35px 22px 80px}
+.hero{text-align:center;min-height:calc(100svh - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 0}
+.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin-bottom:20px;font-weight:600}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;font-weight:600}
+h1{font-size:clamp(60px,11vw,116px);line-height:.86;letter-spacing:-3px;margin:0;color:var(--ink)}
+h2{font-size:clamp(38px,6vw,62px);line-height:1.05;margin:0 0 14px}
+h3{font-size:30px;margin:0 0 8px}
+.gold{color:var(--gold)}.rose{color:var(--rose)}
+.lead{max-width:590px;color:var(--muted);font-size:15px;line-height:1.9;margin:26px auto 30px}
+
+.primary,.secondary{border-radius:30px;padding:13px 24px;cursor:pointer;transition:.25s}
+.primary{border:none;background:linear-gradient(120deg,#e5738e,#c9895b);color:#fff;font-weight:600;box-shadow:0 10px 25px rgba(223,108,135,.28)}
+.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(223,108,135,.38)}
+.secondary{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.secondary:hover{border-color:var(--rose);color:var(--rose)}
+.hintline{font-size:11px;color:#9b7a83;letter-spacing:1px;margin-top:24px}
+
+.door-orbit{width:150px;height:150px;border:1px solid #e8b8c3;border-radius:50%;display:grid;place-items:center;margin-bottom:34px;position:relative;animation:orbit 28s linear infinite}
+.door-orbit:before,.door-orbit:after{content:"";position:absolute;border:1px solid #e6c6b8;border-radius:50%;width:210px;height:72px;transform:rotate(38deg)}
+.door-orbit:after{transform:rotate(-38deg);width:230px;height:92px}
+.orbit-core{font-size:36px;color:var(--rose);text-shadow:0 0 18px rgba(223,108,135,.35)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+.dashboard{display:none;animation:fadeup .6s ease both}.dashboard.show{display:block}
+@keyframes fadeup{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.dash-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:24px 0 26px;flex-wrap:wrap}
+.dash-head p{color:var(--muted);line-height:1.7;max-width:570px;font-size:14px;margin:8px 0 0}
+.progress-wrap{min-width:155px}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.progress-track{height:5px;background:#f2dce0;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .4s}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.chapter{position:relative;min-height:210px;border:1px solid #f0d7dc;border-radius:18px;padding:20px;background:linear-gradient(155deg,#ffffff,#fff5f7);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:.25s;text-align:left;color:var(--ink);box-shadow:0 8px 24px rgba(130,65,82,.05);cursor:pointer}
+.chapter:hover{transform:translateY(-4px);border-color:var(--rose);box-shadow:0 14px 28px rgba(223,108,135,.15)}
+.chapter.locked{opacity:.85}
+.chapter.final-card{grid-column:1 / -1;min-height:170px;background:linear-gradient(135deg,#fff0f3,#fff6eb);border-color:#e8b5c0}
+.chapter-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:600}
+.lock-icon{font-size:16px;color:var(--rose)}
+.chapter h3{font-size:29px;line-height:1.05;margin:18px 0 8px}
+.chapter p{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+.chapter-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:11px;color:var(--rose);font-weight:600}
+
+.modal{position:fixed;inset:0;background:rgba(54,34,40,.45);backdrop-filter:blur(10px);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-card{width:min(620px,100%);max-height:90svh;overflow:auto;border:1px solid #f2d5db;border-radius:22px;background:linear-gradient(160deg,#ffffff,#fff8f6);padding:clamp(22px,5vw,38px);box-shadow:0 28px 80px rgba(92,42,56,.2);position:relative}
+.close{position:absolute;right:18px;top:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.question-tag{font-size:10px;letter-spacing:3px;color:var(--rose);margin:8px 0 16px;font-weight:600}
+.question{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 30px 22px 0;color:var(--ink)}
+.answers{display:grid;gap:10px}
+.answer{width:100%;text-align:left;padding:14px 16px;border:1px solid #edd4d9;background:#fff;border-radius:12px;color:var(--ink);cursor:pointer;transition:.2s;font-size:13.5px}
+.answer:hover{border-color:var(--rose);background:#fff4f6}
+.answer.correct{border-color:var(--green);background:#ebf8f2;color:#245c43;font-weight:500}
+.answer.wrong{border-color:var(--red);background:#fff0f1;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+
+.final-inputs{display:grid;gap:12px}
+.field{width:100%;padding:13px 16px;border:1px solid #e6c5cc;border-radius:12px;background:#fff;color:var(--ink);font-size:14px;outline:none}
+.field:focus{border-color:var(--rose)}
+
+.feedback{min-height:40px;margin:15px 0 5px;color:var(--rose);font-size:13px;line-height:1.6;font-weight:500}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.content-modal{display:none}
+.content-modal.show{display:block;animation:fadeup .5s ease}
+.story-copy{font-size:14.5px;color:#543a42;line-height:1.95;margin:16px 0}
+.story-quote{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose);font-size:27px;line-height:1.35;border-left:3px solid var(--rose);padding:8px 0 8px 18px;margin:22px 0;background:#fff5f7;border-radius:0 12px 12px 0}
+.story-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+
+.letter{background:linear-gradient(180deg,#fffaf5,#fff2ee);border:1px solid #eed2c9;color:#3d282e;padding:clamp(22px,5vw,36px);border-radius:12px;margin-top:18px;box-shadow:0 14px 36px rgba(184,73,101,.08)}
+.letter h3{color:var(--rose);font-size:30px;margin-bottom:10px}
+.letter p{font-size:13.5px;line-height:1.95;margin:14px 0}
+.letter .final-line{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600;color:var(--rose);margin-top:20px}
+.letter .sign{font:italic 24px "Cormorant Garamond",serif;color:var(--gold);margin-top:14px}
+
+.jolly-box{background:linear-gradient(135deg,#fff3d6,#ffe6ec);border:1px dashed #e295a7;border-radius:16px;padding:24px;margin-top:16px;text-align:center}
+.jolly-box h3{color:var(--rose);font-size:30px;margin-bottom:10px}
+.jolly-box p{font-size:14px;line-height:1.85;color:#4a3038;margin:10px 0}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:50;background:#362228;color:#fff;border-radius:30px;padding:12px 18px;font-size:12px;transition:.3s;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#9b7a83;font-size:10px;letter-spacing:2px;margin-top:48px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter{min-height:190px;padding:16px}.chapter h3{font-size:26px}}
+@media(max-width:480px){header{height:62px}.brand{letter-spacing:2px}.grid{grid-template-columns:1fr}.chapter{min-height:155px}.chapter h3{font-size:28px}.dash-head{align-items:start}.progress-wrap{width:100%}.hero{min-height:calc(100svh - 100px)}}
+</style>
+</head>
+<body>
+
+<!-- Headphone Warning Gate -->
+<div class="warning-screen" id="warningScreen">
+  <div class="warning-card">
+    <div class="hp-icon">🎧</div>
+    <div class="kicker">Before You Enter</div>
+    <h2 style="font-size:38px;margin-bottom:12px;">Put on your <span class="rose">headphones.</span></h2>
+    <p class="story-copy" style="margin:0 0 24px;font-size:14px;">
+      Idhu unakkaga create panna oru chinna space — konjam calm-ah headphones pottutu ulla vaa. Music automatically start aagum.
+    </p>
+    <button class="primary" id="enterSite" type="button">I'm wearing headphones — Enter ↗</button>
+  </div>
+</div>
+
+<canvas id="sky"></canvas><div class="glow a"></div><div class="glow b"></div>
+<header>
+  <div class="brand">M A D H U R A A</div>
+  <div class="header-right">
+    <button class="pill" id="restart" type="button" title="Start over">↺</button>
+  </div>
+</header>
+<audio id="bgMusic" loop preload="none"><source src="assets/background.mp3" type="audio/mpeg"></audio>
+
+<main>
+  <section class="hero" id="intro">
+    <div class="door-orbit"><div class="orbit-core">♥</div></div>
+    <div class="kicker">Oru chinna surprise, unakkaga</div>
+    <h1>Madhuraa<span class="rose">.</span></h1>
+    <p class="lead">Seven little doors. Konjam memories, konjam nambikkai, apram unakkaga naan solla nenacha sila vishayangal.<br>Take your time — there's no rush.</p>
+    <button class="primary" id="begin" type="button">Enter the experience ↗</button>
+    <div class="hintline">7 CHAPTERS · NO TIMER · UNLIMITED TRIES</div>
+  </section>
+
+  <section class="dashboard" id="dashboard">
+    <div class="dash-head">
+      <div>
+        <div class="kicker">The chapter collection</div>
+        <h2>Choose a <span class="rose">door.</span></h2>
+        <p>Ovvoru chapter-kum oru chinna question irukku. Answer pannittu ulla enna irukku nu paaru — last door-ah kadaisiya open pannu!</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>YOUR PROGRESS</span><span id="progressText">0 / 7</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+    <div class="grid" id="chapterGrid"></div>
+    <footer>MADE WITH THOUGHT · PAST IS PAST, NEW BEGINNINGS AHEAD</footer>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="close" id="closeModal" aria-label="Close">×</button>
+    <div id="quizPanel">
+      <div class="question-tag" id="questionTag">CHAPTER 01 · UNLOCK QUESTION</div>
+      <h2 class="question" id="modalTitle">A little question...</h2>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="quiz-actions">
+        <button class="secondary" id="hintButton" type="button">Need a hint?</button>
+      </div>
+    </div>
+    <div class="content-modal" id="storyPanel">
+      <div class="question-tag" id="storyTag">CHAPTER 01 · UNLOCKED</div>
+      <h2 id="storyTitle">The beginning</h2>
+      <div id="storyBody"></div>
+      <div class="story-actions">
+        <button class="primary" id="doneButton" type="button">Back to chapters</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const chapters = [
+  {
+    title:"The Beginning", subtitle:"Ellam enga start aachu", icon:"✦",
+    question:"First time naan unkitta enna ketten nyabagam irukka?",
+    options:["Oru playlist","Study notes","Oru movie recommendation","Oru drawing"],
+    answer:1, hint:"Exam preparation-ku romba useful-ah irukkura oru vishayam.",
+    jokes:["Adhellam illa! En memory unna vida sharp pola 😄 Try once more!","Close... aana notes dhaan unna paakka vachadhu 📚","Wrong door! Right answer pakkathulaye irukku 😉"],
+    storyTitle:"Oru simple aarambam.",
+    body:`<p class="story-copy">Yosichu paatha sirippa irukku — namma pesuradhukku oru chinna "notes irukka?"-nu ketta message dhaan reason-ah irundhuchu. Appo namma yaarune theriyadhu — just konjam messages and oru simple conversation.</p><p class="story-quote">Sila nerathula namma plan pannaama nadakkura chinna beginnings dhaan life-la romba special-ah maarum.</p><p class="story-copy">Andha oru chinna beginning namma pesuradhukku vazhi pannuchu-nu nenakkum bodhu unmaiyave sandhoshama irukku.</p>`
+  },
+  {
+    title:"A Little About Me", subtitle:"Enna pathi oru chinna clue", icon:"◌",
+    question:"Namma rendu perula, yaaru konjam introverted & quiet type?",
+    options:["Nee dhaan","Naan dhaan","Rendu perume","Yaarume illa"],
+    answer:1, hint:"Naan konjam time eduthuppen open up aaga.",
+    jokes:["Enna pathi ivlo dhaan purinjukittiya 😅 Try again!","Plot twist: adhu illa! Innoru try kodu.","Andha quiet one correct answer-kaga wait panran 🤭"],
+    storyTitle:"Konjam silent, aana genuine.",
+    body:`<p class="story-copy">Naan ellarkittayum udane pesidura type illa, open up aaga konjam time eduthuppen. Aana adhu naan conversation-ah enjoy pannala-nu artham illa — un kitta pesum bodhu endha hesitation-um illama natural-ah pesa mudinjadhu.</p><p class="story-quote">Sila per easy-ah pesuvaanga. Sila per konjam time eduthuppaanga. Rendu perkullayum solla neraya vishayam irukkum.</p><p class="story-copy">Un kooda pesuna ovvoru conversation-um enaku romba pudichirundhuchu, Madhuraa.</p>`
+  },
+  {
+    title:"Our Conversations", subtitle:"Namma adikkadi pesuna vishayam", icon:"☏",
+    question:"Namma recent conversations-la edha pathi neraya pesirukkom?",
+    options:["Travel plans","Studies and exams","Cooking","Sports scores"],
+    answer:1, hint:"Namma rendu perukum common-ah irundha campus & exam tension.",
+    jokes:["Namma eppo cooking class eduthom 😂 Try again.","Konjam miss aayiduchu! Campus and exam season nyabagam vachiko.","Textbook kooda idhukku correct answer sollum 📖"],
+    storyTitle:"Topic enna-va irundhalum...",
+    body:`<p class="story-copy">Namma pesunadhu neraya time studies and exams pathi dhaan start aachu. Aana adha thaandi, unna pathi konjam konjama therinjukittadhu dhaan enaku romba special-ah irundhuchu.</p><p class="story-quote">Enna pesurom-ngradha vida, yaar kooda pesurom-ngradhu dhaan andha moment-ah azhagakkum.</p>`
+  },
+  {
+    title:"Things I Notice", subtitle:"Unkulla irukkura azhagana pakkangal", icon:"✧",
+    question:"Idhula edhellam unakku pudicha vishayangal / talents?",
+    options:["Sketching, throwball and speaking on radio","Only coding","Only singing","Idhula edhuvume illa"],
+    answer:0, hint:"Un creative side, un sport, apram un voice!",
+    jokes:["Un talent list indha quiz-ah vida perusu 😄 Try again!","Nope! Un multi-talented side-ah marandhutiya?","Un sketchbook kooda idha othukkadhu ✏️"],
+    storyTitle:"Oru constellation of qualities.",
+    body:`<p class="story-copy">Radio-la pesuna un voice-la irundhu, azhagana pencil sketches, throwball ground-la un energy, apram aircraft & space mela unakku irukkura curiosity — unkulla ivlo azhagana sides irukku.</p><p class="story-quote">Nee eppovume oru vishayathukulla mattum adangi poga koodadhu — unakku pudicha ellathayum nee pannanum.</p><p class="story-copy">Unna unmaiyave happy-ah vachikkura indha chinna chinna vishayangala eppovum vittudadha.</p>`
+  },
+  {
+    title:"Past Is Past", subtitle:"Un manasukku oru chinna aarudhal", icon:"☼",
+    question:"Oru kashtamana naal-la nee edha marakka koodadhu-nu naan aasa padren?",
+    options:["Oru bad day-na ellame mudinjiduchu","Nee break-eh edukka koodadhu","Past mudinjiduchu — un worth oru result-la illa, unakku pudhusa start panna ella urimaiyum irukku","Ellar koodayum unna compare pannanum"],
+    answer:2, hint:"Unakku confidence-um, pudhu aarambamum thara oru reminder.",
+    jokes:["Kandippa adhu illa — naan avlo strict illa 😄","Indha answer-ku oru chinna holiday kuduthudalam. Try again!","Inga endha comparison-um illa, nee un vazhila super 😉"],
+    storyTitle:"Past is past. Pudhusa vaazha aarambi.",
+    body:`<p class="story-copy">Life-la nadandha pazhaya kashtangalo, illa oru exam result-o, illa yaaro sonna vaarthaiyo unna define panna mudiyadhu Madhuraa. <strong>Past is past.</strong> Adhu mudinja oru chapter.</p><p class="story-quote">Nee romba strong-ana ponnu. Thadumaaralam, konjam slow-ah pogalam, aana thirumba ezhundhu nikkura sakthi unkitta neraya irukku.</p><p class="story-copy">Pazhayadha nenachu unna neeye varuthikkadha. Un munnadi irukkura new beginnings-ah full confidence-oda cherish pannu. Naan eppovum un pakkathula oru nalla friend-ah iruppen — you've got this!</p>`
+  },
+  {
+    title:"From My Heart", subtitle:"Unakkaga naan ezhudhuna oru letter", icon:"♥",
+    question:"Indha chinna website-ah naan unakkaga create pannadhukku main reason enna?",
+    options:["Unakku oru surprise exam vaikka","Unna kashtapaduthi puzzle solve panna vaikka","Unakku oru emotional support-ah irukka & un mugathula oru smile paakka","Thirumba unkitta notes kekka"],
+    answer:2, hint:"Idhu exam-um illa, notes request-um illa — just pure care.",
+    jokes:["Surprise exam ellam illa, promise 😂 One more try!","Sathiyama idhu notes kekka illa 📚","Konjam yosi — indha muzhu website pinnadi irukkura unmaiyana reason."],
+    storyTitle:"Unakkaga oru chinna kadidham.",
+    body:`<div class="letter"><h3>Hey Madhuraa,</h3><p>Sadhaaranama oru text message anuppuradha vida, unakku eppovume nyabagam irukkura maari edhaavadhu special-ah pannanum-nu thonuchu. Adhaan idhu.</p><p>Namma pazhagi romba naal aagala dhaan. Aana pesuna konja naal-laye, nee evlo genuine, talented, and caring-ana person-nu enaku purinjidhu. Life-la sila neram ellame kashtama theriyalam, ellam mudinja maari irukkalam — aana adhu ellam temporary dhaan.</p><p>Pazhaya vishayangala angaye vittudu. Un dreams, un sketches, un voice, un pudhu journeys — idhellam unakkaga wait pannittu irukku. Un mela nambikkai vai, nee kandippa saadhippa. Epdi irundhalum, unakku support panna naan eppovum iruppen.</p><p>Idhula endha expectation-um illa... just nee sirichitte, confident-ah un life-ah vaazhanum-nu mattum dhaan aasa.</p><div class="final-line">Finally... marakka maatala enna?</div><div class="sign">— Un nalladhu mattum nenaikkura oruthan.</div></div>`
+  },
+  {
+    title:"The Final Chapter", subtitle:"Oru chinna test & jolly ending!", icon:"★",
+    isFinal:true,
+    question:"Final lock! Ennoda name-um, ennoda Date of Birth-um correct-ah sollu paapom 😄",
+    hint:"Name: Kesava (or Kesava Perumal) · DOB: DD/MM/YYYY format-la podu!",
+    // IMPORTANT: Replace "15/08/2007" below with your real Date of Birth before sharing!
+    validNames:["kesava","kesava perumal","kesava perumal s p","kesav"],
+    validDOBs:["18/02/2008","18-02-2008","18.02.2008","18 feb 2008","18 february 2008"],
+    storyTitle:"Mission Accomplished! 🎉",
+    body:`<div class="jolly-box"><h3>Aahaan! Correct-ah sollitiye! 🥳✨ inimey atleast marakka maate nu namburen</h3><p>Super Madhuraa! Appo enna nallave nyabagam vachirukka nu confirm aayiduchu! 😉</p><p>Seri ippo emotional-ah yosichadhu ellam podhum — nalla moochu vittu, oru periya smile pannu! Un face-la irukkura andha smile dhaan unakku eppovume best look.</p><p><strong>Meating la pending-la irukku, marandhudadha! after december 1 REMEMBER</strong> Epdi irundhalum jolly-ah iru, nalla saapdu, nalla thoongu, apram un pudhu beginnings-ah mass-ah enjoy pannu!U have more persons to admire you 🚀💫.... cheri madhuraa TAAATA...</p></div>`
+  }
+];
+
+const unlocked = new Set();
+const warningScreen = document.getElementById("warningScreen");
+const intro = document.getElementById("intro");
+const dashboard = document.getElementById("dashboard");
+const modal = document.getElementById("modal");
+const quizPanel = document.getElementById("quizPanel");
+const storyPanel = document.getElementById("storyPanel");
+let activeChapter = null;
+let hintShown = false;
+
+document.getElementById("enterSite").addEventListener("click", async()=>{
+  warningScreen.classList.add("hide");
+  const audio=document.getElementById("bgMusic");
+  try{await audio.play();}
+  catch(e){showToast("Add your MP3 to assets/background.mp3 to hear music 🎵");}
+});
+
+function enterDashboard(){
+  intro.style.display="none";
+  dashboard.classList.add("show");
+  renderChapters();
+}
+document.getElementById("begin").addEventListener("click", async()=>{
+  enterDashboard();
+  const audio=document.getElementById("bgMusic");
+  if(audio.paused){try{await audio.play();}catch(e){}}
+});
+
+function renderChapters(){
+  const grid=document.getElementById("chapterGrid");
+  grid.innerHTML="";
+  chapters.forEach((c,i)=>{
+    const isOpen=unlocked.has(i);
+    const card=document.createElement("button");
+    card.type="button";
+    card.className="chapter"+(isOpen?"":" locked")+(c.isFinal?" final-card":"");
+    card.setAttribute("aria-label",`${c.title}, ${isOpen?"unlocked":"locked"}`);
+    card.innerHTML=`
+      <div class="chapter-top"><span>CHAPTER 0${i+1}</span><span class="lock-icon">${isOpen?"♥":"✦"}</span></div>
+      <div><h3>${c.title}</h3><p>${c.subtitle}</p></div>
+      <div class="chapter-bottom"><span>${isOpen?"OPEN CHAPTER":"ANSWER TO UNLOCK"}</span><span>${isOpen?"↗":"→"}</span></div>`;
+    card.addEventListener("click",()=>openChapter(i));
+    grid.appendChild(card);
+  });
+  const count=unlocked.size;
+  document.getElementById("progressText").textContent=`${count} / ${chapters.length}`;
+  document.getElementById("progressFill").style.width=(count/chapters.length*100)+"%";
+}
+
+function openChapter(index){
+  activeChapter=index;
+  const c=chapters[index];
+  modal.classList.add("open");
+  hintShown=false;
+  document.getElementById("questionTag").textContent=`CHAPTER 0${index+1} · UNLOCK QUESTION`;
+  document.getElementById("modalTitle").textContent=c.question;
+  document.getElementById("feedback").textContent="";
+  document.getElementById("hintButton").textContent="Need a hint?";
+  quizPanel.style.display="block";
+  storyPanel.classList.remove("show");
+  const answers=document.getElementById("answers");
+  answers.innerHTML="";
+
+  if(c.isFinal){
+    answers.innerHTML=`
+      <div class="final-inputs">
+        <input class="field" id="nameInput" type="text" placeholder="Enter my name...">
+        <input class="field" id="dobInput" type="text" placeholder="Enter my Date of Birth (DD/MM/YYYY)...">
+        <button class="primary" id="checkFinalBtn" type="button">Unlock Final Chapter ✨</button>
+      </div>`;
+    document.getElementById("checkFinalBtn").addEventListener("click",verifyFinal);
+  }else{
+    c.options.forEach((option,j)=>{
+      const button=document.createElement("button");
+      button.type="button";button.className="answer";button.textContent=option;
+      button.addEventListener("click",()=>checkAnswer(j,button));
+      answers.appendChild(button);
+    });
+  }
+}
+
+function verifyFinal(){
+  const c=chapters[activeChapter];
+  const nameVal=document.getElementById("nameInput").value.trim().toLowerCase();
+  const dobVal=document.getElementById("dobInput").value.trim().toLowerCase();
+  const feedback=document.getElementById("feedback");
+
+  if(!nameVal||!dobVal){feedback.textContent="Rendu box-layum answer type pannu Madhuraa 😄";return;}
+  const nameOk=c.validNames.some(n=>nameVal.includes(n));
+  const dobOk=c.validDOBs.some(d=>dobVal===d);
+
+  if(nameOk&&dobOk){
+    feedback.textContent="Semma! Rendume 100% correct! 🎉";
+    unlocked.add(activeChapter);
+    setTimeout(()=>showStory(activeChapter),650);
+  }else if(!nameOk&&!dobOk){
+    feedback.textContent="Aiyayo! Name-um thappu, DOB-um thappu! Konjam yosichu podu 😂";
+  }else if(!nameOk){
+    feedback.textContent="DOB correct-ah potta, aana en pera marandhutiye! Try again 🤭";
+  }else{
+    feedback.textContent="Per correct-ah sollita! Aana en birthday date konjam miss aagudhu 😄";
+  }
+}
+
+function checkAnswer(choice,button){
+  const c=chapters[activeChapter];
+  const feedback=document.getElementById("feedback");
+  if(choice===c.answer){
+    button.classList.add("correct");
+    [...document.querySelectorAll(".answer")].forEach(b=>b.disabled=true);
+    feedback.textContent="Correct! Door unlocked ✨";
+    unlocked.add(activeChapter);
+    setTimeout(()=>showStory(activeChapter),650);
+  }else{
+    button.classList.add("wrong");
+    const line=c.jokes[Math.floor(Math.random()*c.jokes.length)];
+    feedback.textContent=line;
+    setTimeout(()=>button.classList.remove("wrong"),450);
+  }
+}
+document.getElementById("hintButton").addEventListener("click",()=>{
+  const c=chapters[activeChapter];
+  const feedback=document.getElementById("feedback");
+  feedback.textContent=hintShown?"Oru hint podhum — nee kandippa kandupudichiduva 😄":`Hint: ${c.hint}`;
+  hintShown=true;
+});
+
+function showStory(index){
+  const c=chapters[index];
+  quizPanel.style.display="none";
+  storyPanel.classList.add("show");
+  document.getElementById("storyTag").textContent=`CHAPTER 0${index+1} · UNLOCKED`;
+  document.getElementById("storyTitle").textContent=c.storyTitle;
+  document.getElementById("storyBody").innerHTML=c.body;
+  renderChapters();
+}
+function closeModal(){modal.classList.remove("open");activeChapter=null;renderChapters();}
+document.getElementById("closeModal").addEventListener("click",closeModal);
+document.getElementById("doneButton").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeModal();});
+
+document.getElementById("restart").addEventListener("click",()=>{
+  if(!confirm("Start the experience again? Your unlocked chapters will reset in this tab."))return;
+  unlocked.clear();closeModal();dashboard.classList.remove("show");intro.style.display="flex";renderChapters();window.scrollTo({top:0,behavior:"smooth"});
+});
+function showToast(message){
+  const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2500);
+}
+renderChapters();
+
+// Subtle romantic rose & gold floating particles
+const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");
+let points=[];
+function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  points=Array.from({length:65},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.5+.8,p:Math.random()*6.28,s:Math.random()*.012+.003,rose:Math.random()>.45}));
+}
+function draw(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of points){
+    p.p+=p.s;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.rose?`rgba(223,108,135,${.16+Math.abs(Math.sin(p.p))*.3})`:`rgba(200,138,85,${.15+Math.abs(Math.sin(p.p))*.28})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+window.addEventListener("resize",resize);resize();draw();
+</script>
+</body>
+</html>
